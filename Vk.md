@@ -22,3 +22,48 @@ import shizuka
 
 var vk = Vk(access_token="your access token here", group_id=123456789, debug=true)
 ```
+
+## Calling methods
+### Sync
+Without macro:
+```nim
+var response = vk.call_method("users.get", %*{"user_ids": "akihayase"})
+```
+
+With macro:
+```nim
+var response = vk~users.get(user_ids="akihayase")
+```
+
+### Async
+Without macro:
+```nim
+var response = waitFor vk.call_method("users.get", %*{"user_ids": "akihayase"})
+```
+
+With macro:
+```nim
+var response = waitFor vk~users.get(user_ids="akihayase")
+```
+
+## Receiving real-time events
+
+### Without macro
+```nim
+for event in vk.longpoll.listen():
+  if event["type"].getStr == "message_new":
+    echo event
+```
+
+### With macro
+```nim
+var vk = Vk(...)
+
+# This proc will called when got new event with type "message_new".
+proc message_new(event: JsonNode) {. eventhandler: vk .} =
+  echo event
+
+vk.start_listen
+```
+
+
