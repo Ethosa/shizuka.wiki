@@ -9,3 +9,10 @@
 -   [Receiving real-time events](https://github.com/Ethosa/shizuka/wiki/Vk#receiving-real-time-events)
 
 </details>
+<details>
+<summary><a href="https://github.com/Ethosa/shizuka/wiki/Uploader">Uploader</a></summary>
+
+-   [Usage](https://github.com/Ethosa/shizuka/wiki/Uploader#usage)
+-   [Message photo uploading](https://github.com/Ethosa/shizuka/wiki/Uploader#message-photo-uploading)
+
+</details>
