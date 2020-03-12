@@ -2,14 +2,14 @@ The main module in Shizuka.
 
 ## Authorization
 ### User
-Via Login and password:
+Via <code>[Login and password](https://ethosa.github.io/shizuka/shizuka/Vk.html#Vk%2Cstring%2Cstring)</code>:
 ```nim
 import shizuka
 
 var vk = Vk("89123456789", "your password", debug=true) # debug param optional.
 ```
 
-Via access_token:
+Via <code>[access_token](https://ethosa.github.io/shizuka/shizuka/Vk.html#Vk%2Cstring%2Cint)</code>:
 ```nim
 import shizuka
 
@@ -30,7 +30,7 @@ Without macro:
 var response = vk.call_method("users.get", %*{"user_ids": "akihayase"})
 ```
 
-With macro:
+With <code>[~](https://ethosa.github.io/shizuka/shizuka/Vk.html#~.m%2C%2Cuntyped)</code> macro:
 ```nim
 var response = vk~users.get(user_ids="akihayase")
 ```
@@ -41,7 +41,7 @@ Without macro:
 var response = waitFor vk.call_method("users.get", %*{"user_ids": "akihayase"})
 ```
 
-With macro:
+With <code>[~](https://ethosa.github.io/shizuka/shizuka/Vk.html#~.m%2C%2Cuntyped)</code> macro:
 ```nim
 var response = waitFor vk~users.get(user_ids="akihayase")
 ```
@@ -55,7 +55,7 @@ for event in vk.longpoll.listen():
     echo event
 ```
 
-### With `eventhandler` macro
+### With <code>[eventhandler](https://ethosa.github.io/shizuka/shizuka/Vk.html#eventhandler.m%2C%2Cuntyped)</code> macro
 ```nim
 var vk = Vk(...)
 
@@ -66,7 +66,7 @@ proc message_new(event: JsonNode) {. async, eventhandler: vk .} =
 vk.start_listen
 ```
 
-### With `@` macro
+### With <code>[@](https://ethosa.github.io/shizuka/shizuka/Vk.html#%40.m%2C%2Cuntyped%2Cuntyped)</code> macro
 ```nim
 var vk = Vk(...)
 
