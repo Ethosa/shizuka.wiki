@@ -60,7 +60,7 @@ for event in vk.longpoll.listen():
 var vk = Vk(...)
 
 # This proc will called when got new event with type "message_new".
-proc message_new(event: JsonNode) {. async, eventhandler: vk .} =
+proc message_new(event: JsonNode) {. eventhandler: vk .} =
   echo event
 
 vk.start_listen
