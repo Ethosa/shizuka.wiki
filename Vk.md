@@ -55,7 +55,7 @@ for event in vk.longpoll.listen():
     echo event
 ```
 
-### With <code>[eventhandler](https://ethosa.github.io/shizuka/shizuka/Vk.html#eventhandler.m%2C%2Cuntyped)</code> macro
+### With <code>[eventhandler](https://ethosa.github.io/shizuka/shizuka/Vk.html#eventhandler.m%2CAsyncVkObj%2Cuntyped)</code> macro
 ```nim
 var vk = Vk(...)
 
@@ -66,7 +66,7 @@ proc message_new(event: JsonNode) {. async, eventhandler: vk .} =
 vk.start_listen
 ```
 
-### With <code>[@](https://ethosa.github.io/shizuka/shizuka/Vk.html#%40.m%2C%2Cuntyped%2Cuntyped)</code> macro
+### With <code>[@](https://ethosa.github.io/shizuka/shizuka/Vk.html#%40.m%2CAsyncVkObj%2Cuntyped%2Cuntyped)</code> macro
 ```nim
 var vk = Vk(...)
 
