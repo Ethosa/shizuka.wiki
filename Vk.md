@@ -24,24 +24,12 @@ var vk = Vk(access_token="your access token here", group_id=123456789, debug=tru
 ```
 
 ## Calling methods
-### Sync
-Without macro:
-```nim
-var response = vk.call_method("users.get", %*{"user_ids": "akihayase"})
-```
-
-With <code>[~](https://ethosa.github.io/shizuka/shizuka/Vk.html#~.m%2C%2Cuntyped)</code> macro:
-```nim
-var response = vk~users.get(user_ids="akihayase")
-```
-
-### Async
-Without macro:
+### Without macro
 ```nim
 var response = waitFor vk.call_method("users.get", %*{"user_ids": "akihayase"})
 ```
 
-With <code>[~](https://ethosa.github.io/shizuka/shizuka/Vk.html#~.m%2C%2Cuntyped)</code> macro:
+### With <code>[~](https://ethosa.github.io/shizuka/shizuka/Vk.html#~.m%2C%2Cuntyped)</code> macro
 ```nim
 var response = waitFor vk~users.get(user_ids="akihayase")
 ```
@@ -59,7 +47,7 @@ for event in vk.longpoll.listen():
 ```nim
 var vk = Vk(...)
 
-# This proc will called when got new event with type "message_new".
+# This proc will be called when got a new event with type "message_new".
 proc message_new(event: JsonNode) {. eventhandler: vk .} =
   echo event
 
