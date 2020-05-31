@@ -2,14 +2,14 @@ The main module in Shizuka.
 
 ## Authorization
 ### User
-Via <code>[Login and password](https://ethosa.github.io/shizuka/shizuka/Vk.html#Vk%2Cstring%2Cstring)</code>:
+Via <code>[Login and password](https://ethosa.github.io/shizuka/Vk/Vk.html#Vk%2Cstring%2Cstring)</code>:
 ```nim
 import shizuka
 
 var vk = Vk("89123456789", "your password", debug=true) # debug param optional.
 ```
 
-Via <code>[access_token](https://ethosa.github.io/shizuka/shizuka/Vk.html#Vk%2Cstring%2Cint)</code>:
+Via <code>[access_token](https://ethosa.github.io/shizuka/Vk/Vk.html#Vk%2Cstring%2Cint)</code>:
 ```nim
 import shizuka
 
@@ -29,7 +29,7 @@ var vk = Vk(access_token="your access token here", group_id=123456789, debug=tru
 var response = waitFor vk.call_method("users.get", %*{"user_ids": "akihayase"})
 ```
 
-### With <code>[~](https://ethosa.github.io/shizuka/shizuka/Vk.html#~.m%2C%2Cuntyped)</code> macro
+### With <code>[~](https://ethosa.github.io/shizuka/Vk/Vk.html#~.m%2C%2Cuntyped)</code> macro
 ```nim
 var response = waitFor vk~users.get(user_ids="akihayase")
 ```
@@ -43,18 +43,18 @@ for event in vk.longpoll.listen():
     echo event
 ```
 
-### With <code>[eventhandler](https://ethosa.github.io/shizuka/shizuka/Vk.html#eventhandler.m%2CAsyncVkObj%2Cuntyped)</code> macro
+### With <code>[eventhandler](https://ethosa.github.io/shizuka/Vk/Vk.html#eventhandler.m%2CAsyncVkObj%2Cuntyped)</code> macro
 ```nim
 var vk = Vk(...)
 
 # This proc will be called when got a new event with type "message_new".
-proc message_new(event: JsonNode) {. eventhandler: vk .} =
+proc message_new(event: JsonNode) {.async, eventhandler: vk.} =
   echo event
 
 vk.start_listen
 ```
 
-### With <code>[@](https://ethosa.github.io/shizuka/shizuka/Vk.html#%40.m%2CAsyncVkObj%2Cuntyped%2Cuntyped)</code> macro
+### With <code>[@](https://ethosa.github.io/shizuka/Vk/Vk.html#%40.m%2CAsyncVkObj%2Cuntyped%2Cuntyped)</code> macro
 ```nim
 var vk = Vk(...)
 
