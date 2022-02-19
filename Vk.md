@@ -33,7 +33,7 @@ var response = await vk~users.get(user_ids="akihayase")
 ### Without macro
 ```nim
 var
-  vk = Vk(...)
+  vk = newVk(...)
   lp = vk.newLongpoll()
 
 for event in lp.listen():
@@ -44,7 +44,7 @@ for event in lp.listen():
 ### With <code>[@](https://ethosa.github.io/shizuka/shizuka/core/compiletime.html#%40.m%2CVkRef%2Cuntyped%2Cuntyped)</code> macro
 ```nim
 var
-  vk = Vk(...)
+  vk = newVk(...)
   lp = vk.newLongpoll()
 
 vk@message_new(event):
